@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Для Ангелины ✨</title>
+    <style>
+        :root {
+            --bg1: #0b132b;
+            --bg2: #1c2541;
+            --card: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.18);
+            --accent: #ff5d8f;
+            --gold: #f5cb5c;
+            --green: #4ade80;
+            --text: #f8f9fa;
+            --muted: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, #243b55 0%, var(--bg2) 45%, var(--bg1) 100%);
+            overflow-x: hidden;
+        }
+        .snow, .hearts-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .flake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.72);
+            user-select: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(108vh) rotate(360deg); }
+        }
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            user-select: none;
+            animation: floatUp linear forwards;
+            opacity: 0.9;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            15% { opacity: 0.95; }
+            85% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.25) rotate(20deg); opacity: 0; }
+        }
+        .admin-tree-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 5;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 203, 92, 0.45);
+            background: rgba(11, 19, 43, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .admin-tree-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--gold);
+        }
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 520px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 24px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        h1 { font-size: 1.7rem; margin-bottom: 8px; color: var(--gold); }
+        .subtitle { font-size: 0.95rem; color: var(--muted); margin-bottom: 22px; }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .time-box {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px 6px;
+        }
+        .time-value { font-size: 1.55rem; font-weight: 700; color: #fff; }
+        .time-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+        }
+        .hint { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+        .hidden { display: none !important; }
+
+        .confession {
+            animation: fadeIn 0.8s ease forwards;
+            text-align: left;
+            line-height: 1.65;
+            font-size: 1rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .confession h2 {
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 14px;
+            font-size: 1.35rem;
+        }
+        .confession p + p { margin-top: 12px; }
+        .question-highlight {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255, 93, 143, 0.14);
+            border: 1px solid rgba(255, 93, 143, 0.4);
+            text-align: center;
+            font-weight: 700;
+            color: #fff;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-yes { background: var(--accent); color: #fff; }
+        .btn-no { background: rgba(255, 255, 255, 0.15); color: #fff; }
+        .btn-gold { background: var(--gold); color: #1a1a2e; }
+        .btn-danger { background: rgba(239, 68, 68, 0.25); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+        .answer-confirm {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(74, 222, 128, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            color: #dcfce7;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 22, 0.78);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20;
+        }
+        .modal {
+            width: 100%;
+            max-width: 360px;
+            background: #16213e;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        }
+        .modal h2 { font-size: 1.2rem; margin-bottom: 10px; color: var(--gold); }
+        .modal input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 0.2em;
+            outline: none;
+            margin: 10px 0;
+        }
+        .error { color: #ff8fa3; font-size: 0.85rem; min-height: 20px; margin-bottom: 6px; }
+        .status-card {
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        .status-card strong { color: #fff; }
+        .status-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; }
+    </style>
+</head>
+<body>
+    <div class="snow" id="snow"></div>
+    <div class="hearts-layer" id="heartsLayer"></div>
+
+    <!-- Секретная кнопка-ёлочка для тебя -->
+    <button class="admin-tree-btn" id="adminTreeBtn" aria-label="Админ-панель">🎄</button>
+
+    <main class="container">
+        <!-- Блок таймера -->
+        <section id="timerSection">
+            <h1>С наступающим 2027 ✨</h1>
+            <p class="subtitle">До открытия секретного сообщения осталось:</p>
+
+            <div class="countdown" aria-label="Обратный отсчёт">
+                <div class="time-box">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">Дней</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Часов</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Минут</div>
+                </div>
+                <div class="time-box">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Секунд</div>
+                </div>
+            </div>
+            <p class="hint">Возвращайся сюда ровно в 00:00 1 января ❤️</p>
+        </section>
+
+        <!-- Блок признания (открывается в 00:00 или когда ты отключил таймер) -->
+        <section id="confessionSection" class="confession hidden">
+            <h2>С Новым 2027 годом! ❤️</h2>
+            <p>
+                Ангелина, я выбрал для этих слов особенный момент — полночь 2027 года. Ты стала для меня невероятно важным и близким человеком.
+            </p>
+            <p>
+                Твоя доброта, красота, чувство юмора и умение всегда поддержать значат для меня очень много. С тобой приятно и легко общаться, и мне хочется начать этот год с одного важного вопроса:
+            </p>
+            <div class="question-highlight">
+                Может быть, в этом году мы станем чем-то большим, чем просто друзья?
+            </div>
+
+            <div id="choiceButtons" class="btn-row">
+                <button class="btn btn-yes" data-choice="Да, согласна ❤️">Да, согласна ❤️</button>
+                <button class="btn btn-no" data-choice="Не согласна">Не согласна</button>
+            </div>
+
+            <div id="choiceSavedBox" class="answer-confirm hidden">
+                <div id="choiceSavedText"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модалка ввода пароля -->
+    <div class="modal-backdrop hidden" id="passwordModal">
+        <div class="modal">
+            <h2>Вход для админа 🔐</h2>
+            <p class="hint" style="margin-top: 0;">Введи свой пароль</p>
+            <input type="password" id="passwordInput" inputmode="numeric" maxlength="10" placeholder="••••" autocomplete="off" />
+            <div class="error" id="passwordError"></div>
+            <div class="btn-row" style="margin-top: 8px;">
+                <button class="btn btn-gold" id="loginBtn">Войти</button>
+                <button class="btn btn-no" id="closePasswordModalBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка твоей админки -->
+    <div class="modal-backdrop hidden" id="adminModal">
+        <div class="modal">
+            <h2>Панель управления 🎄</h2>
+            <div class="status-card" id="adminAnswerStatus">
+                Ответа пока нет.
+            </div>
+            <div class="status-card" id="adminTimerStatus">
+                Таймер: <strong>включён</strong>
+            </div>
+            <div class="btn-row" style="flex-direction: column; margin-top: 12px;">
+                <button class="btn btn-gold" id="toggleTimerBtn">Отключить таймер (показать текст)</button>
+                <button class="btn btn-danger" id="resetAnswerBtn">Сбросить ответ</button>
+                <button class="btn btn-no" id="closeAdminModalBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "2927";
+        const TARGET_DATE = new Date("2027-01-01T00:00:00").getTime();
+        const KEY_ANSWER = "angelina_ny2027_answer";
+        const KEY_BYPASS_TIMER = "angelina_ny2027_bypass_timer";
+
+        const timerSection = document.getElementById("timerSection");
+        const confessionSection = document.getElementById("confessionSection");
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        const choiceButtons = document.getElementById("choiceButtons");
+        const choiceSavedBox = document.getElementById("choiceSavedBox");
+        const choiceSavedText = document.getElementById("choiceSavedText");
+
+        const adminTreeBtn = document.getElementById("adminTreeBtn");
+        const passwordModal = document.getElementById("passwordModal");
+        const passwordInput = document.getElementById("passwordInput");
+        const passwordError = document.getElementById("passwordError");
+        const loginBtn = document.getElementById("loginBtn");
+        const closePasswordModalBtn = document.getElementById("closePasswordModalBtn");
+
+        const adminModal = document.getElementById("adminModal");
+        const adminAnswerStatus = document.getElementById("adminAnswerStatus");
+        const adminTimerStatus = document.getElementById("adminTimerStatus");
+        const toggleTimerBtn = document.getElementById("toggleTimerBtn");
+        const resetAnswerBtn = document.getElementById("resetAnswerBtn");
+        const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
+
+        const snowContainer = document.getElementById("snow");
+        const heartsLayer = document.getElementById("heartsLayer");
+        let heartsInterval = null;
+
+        // Снежинки
+        for (let i = 0; i < 30; i++) {
+            const flake = document.createElement("span");
+            flake.className = "flake";
+            flake.textContent = Math.random() > 0.5 ? "❄" : "•";
+            flake.style.left = Math.random() * 100 + "vw";
+            flake.style.fontSize = 8 + Math.random() * 14 + "px";
+            flake.style.opacity = String(0.25 + Math.random() * 0.65);
+            flake.style.animationDuration = 6 + Math.random() * 10 + "s";
+            flake.style.animationDelay = Math.random() * -15 + "s";
+            snowContainer.appendChild(flake);
+        }
+
+        // Анимация сердечек
+        function spawnHeart() {
+            const heart = document.createElement("span");
+            heart.className = "heart";
+            const symbols = ["❤️", "💖", "💗", "💕"];
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 96 + "vw";
+            heart.style.fontSize = 16 + Math.random() * 18 + "px";
+            const duration = 4 + Math.random() * 4;
+            heart.style.animationDuration = duration + "s";
+            heartsLayer.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        function startHearts() {
+            if (heartsInterval) return;
+            for (let i = 0; i < 12; i++) {
+                setTimeout(spawnHeart, i * 180);
+            }
+            heartsInterval = setInterval(spawnHeart, 550);
+        }
+
+        function stopHearts() {
+            if (!heartsInterval) return;
+            clearInterval(heartsInterval);
+            heartsInterval = null;
+        }
+
+        function isTimerBypassed() {
+            return localStorage.getItem(KEY_BYPASS_TIMER) === "true";
+        }
+
+        function renderAnswerState() {
+            const raw = localStorage.getItem(KEY_ANSWER);
+            if (!raw) {
+                choiceButtons.classList.remove("hidden");
+                choiceSavedBox.classList.add("hidden");
+                return;
+            }
+            try {
+                const data = JSON.parse(raw);
+                choiceSavedText.textContent = "Ответ сохранён: " + data.choice;
+                choiceButtons.classList.add("hidden");
+                choiceSavedBox.classList.remove("hidden");
+            } catch {
+                choiceButtons.classList.remove("hidden");
+                choiceSavedBox.classList.add("hidden");
+            }
+        }
+
+        function updateView() {
+            const now = Date.now();
+            const diff = TARGET_DATE - now;
+            const bypassed = isTimerBypassed();
+
+            if (bypassed || diff <= 0) {
+                timerSection.classList.add("hidden");
+                confessionSection.classList.remove("hidden");
+                renderAnswerState();
+                startHearts();
+                return;
+            }
+
+            timerSection.classList.remove("hidden");
+            confessionSection.classList.add("hidden");
+            stopHearts();
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(d).padStart(2, "0");
+            hoursEl.textContent = String(h).padStart(2, "0");
+            minutesEl.textContent = String(m).padStart(2, "0");
+            secondsEl.textContent = String(s).padStart(2, "0");
+        }
+
+        updateView();
+        setInterval(updateView, 1000);
+
+        // Выбор Ангелины
+        document.querySelectorAll("[data-choice]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const payload = {
+                    choice: btn.getAttribute("data-choice"),
+                    savedAt: new Date().toISOString()
+                };
+                localStorage.setItem(KEY_ANSWER, JSON.stringify(payload));
+                renderAnswerState();
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(spawnHeart, i * 100);
+                }
+            });
+        });
+
+        // Открытие модалки пароля по ёлочке
+        adminTreeBtn.addEventListener("click", () => {
+            passwordError.textContent = "";
+            passwordInput.value = "";
+            passwordModal.classList.remove("hidden");
+            passwordInput.focus();
+        });
+
+        function updateAdminPanel() {
+            const raw = localStorage.getItem(KEY_ANSWER);
+            if (!raw) {
+                adminAnswerStatus.innerHTML = "Ответ: <strong>пока не выбран</strong>";
+            } else {
+                try {
+                    const data = JSON.parse(raw);
+                    const dateStr = new Date(data.savedAt).toLocaleString("ru-RU");
+                    adminAnswerStatus.innerHTML = `Ответ: <strong>${data.choice}</strong><small>${dateStr}</small>`;
+                } catch {
+                    adminAnswerStatus.innerHTML = "Ответ: <strong>пока не выбран</strong>";
+                }
+            }
+
+            const bypassed = isTimerBypassed();
+            if (bypassed) {
+                adminTimerStatus.innerHTML = "Таймер: <strong>отключён (тест)</strong>";
+                toggleTimerBtn.textContent = "Включить таймер обратно";
+            } else {
+                adminTimerStatus.innerHTML = "Таймер: <strong>включён</strong>";
+                toggleTimerBtn.textContent = "Отключить таймер (показать текст)";
+            }
+        }
+
+        function checkPassword() {
+            if (passwordInput.value.trim() === ADMIN_PASSWORD) {
+                passwordModal.classList.add("hidden");
+                updateAdminPanel();
+                adminModal.classList.remove("hidden");
+            } else {
+                passwordError.textContent = "Неверный пароль.";
+                passwordInput.select();
+            }
+        }
+
+        loginBtn.addEventListener("click", checkPassword);
+        passwordInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") checkPassword();
+            if (e.key === "Escape") passwordModal.classList.add("hidden");
+        });
+        closePasswordModalBtn.addEventListener("click", () => passwordModal.classList.add("hidden"));
+        passwordModal.addEventListener("click", (e) => {
+            if (e.target === passwordModal) passwordModal.classList.add("hidden");
+        });
+
+        toggleTimerBtn.addEventListener("click", () => {
+            const next = !isTimerBypassed();
+            localStorage.setItem(KEY_BYPASS_TIMER, String(next));
+            updateAdminPanel();
+            updateView();
+        });
+
+        resetAnswerBtn.addEventListener("click", () => {
+            localStorage.removeItem(KEY_ANSWER);
+            updateAdminPanel();
+            renderAnswerState();
+        });
+
+        closeAdminModalBtn.addEventListener("click", () => adminModal.classList.add("hidden"));
+        adminModal.addEventListener("click", (e) => {
+            if (e.target === adminModal) adminModal.classList.add("hidden");
+        });
+    </script>
+</body>
+</html>
